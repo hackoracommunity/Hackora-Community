@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Code2, GraduationCap, Instagram, Menu, Orbit, Rocket, Users, X, BookOpen, Trophy } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Code2, GraduationCap, Menu, Orbit, Rocket, Users, X, BookOpen, Trophy } from "lucide-react";
+
+function InstagramIcon({ size = 14 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>;
+}
 
 const JOIN = "https://chat.whatsapp.com/L4xEzghMKsR8wmcYLSj4mo";
 const INSTAGRAM = "https://www.instagram.com/hackoracommunity/";
@@ -105,7 +109,7 @@ export default function Home() {
           <div className="instagram-profile">
             <a className="instagram-avatar" href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="HACKORA on Instagram"><span>H</span></a>
             <div className="instagram-profile-copy"><a href={INSTAGRAM} target="_blank" rel="noreferrer"><strong>hackoracommunity</strong></a><span>Official HACKORA community</span></div>
-            <Instagram size={19} aria-hidden="true" />
+            <InstagramIcon size={19} />
           </div>
           <div className="instagram-caption">
             <p><strong>hackoracommunity</strong> 🚀 WELCOME TO HACKORA!</p>
@@ -151,6 +155,6 @@ export default function Home() {
 
     <section className="final-cta section-wrap"><Reveal className="final-cta-inner"><div className="cta-orbit" aria-hidden="true"><div /><div /><div /><span>H</span></div><span className="cta-kicker"><span className="pill-pulse" /> YOUR NEXT CHAPTER STARTS HERE</span><h2>The Future Is<br /><em>Built Together.</em></h2><p>Bring your curiosity. Share your ideas. Find your people. Let’s build something meaningful.</p><a className="button button-primary button-large" href={JOIN} target="_blank" rel="noreferrer">Join HACKORA Community <ArrowRight size={18} /></a><span className="cta-footnote">NO GATEKEEPING. JUST GOOD PEOPLE AND BIG IDEAS.</span></Reveal></section>
 
-    <footer className="footer section-wrap"><div className="footer-main"><div className="footer-brand"><a className="wordmark" href="#home"><span className="wordmark-symbol">H</span><span>HACKORA</span><span className="wordmark-period">.</span></a><p>We Build the Future,<br />From Localhost to the Universe.</p></div><div className="footer-nav"><span className="footer-label">EXPLORE</span>{navItems.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}</div><div className="footer-nav footer-community"><span className="footer-label">BE PART OF IT</span><a href={JOIN} target="_blank" rel="noreferrer">Join the community <ArrowUpRight size={14} /></a><a href={INSTAGRAM} target="_blank" rel="noreferrer">Follow on Instagram <Instagram size={14} /></a><span className="footer-note">Curiosity is the only prerequisite.</span></div><div className="footer-mark" aria-hidden="true">H<span>↗</span></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} HACKORA. ALL RIGHTS RESERVED.</span><span>BUILT FOR THE CURIOUS <span className="footer-dot">●</span></span><a href="#home">BACK TO TOP ↑</a></div></footer>
+    <footer className="footer section-wrap"><div className="footer-main"><div className="footer-brand"><a className="wordmark" href="#home"><span className="wordmark-symbol">H</span><span>HACKORA</span><span className="wordmark-period">.</span></a><p>We Build the Future,<br />From Localhost to the Universe.</p></div><div className="footer-nav"><span className="footer-label">EXPLORE</span>{navItems.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}</div><div className="footer-nav footer-community"><span className="footer-label">BE PART OF IT</span><a href={JOIN} target="_blank" rel="noreferrer">Join the community <ArrowUpRight size={14} /></a><a href={INSTAGRAM} target="_blank" rel="noreferrer">Follow on Instagram <InstagramIcon size={14} /></a><span className="footer-note">Curiosity is the only prerequisite.</span></div><div className="footer-mark" aria-hidden="true">H<span>↗</span></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} HACKORA. ALL RIGHTS RESERVED.</span><span>BUILT FOR THE CURIOUS <span className="footer-dot">●</span></span><a href="#home">BACK TO TOP ↑</a></div></footer>
   </main>;
 }
